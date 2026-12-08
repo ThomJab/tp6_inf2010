@@ -3,6 +3,8 @@ package algorithms;
 import graph.Edge;
 import graph.Graph;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -38,6 +40,37 @@ public final class Kruskal {
         //   3. pour chaque arête : si ses extrémités sont dans deux composantes distinctes,
         //      la retenir et fusionner les composantes ;
         //   4. arrêter à V - 1 arêtes ; signaler clairement un graphe non connexe.
-        throw new UnsupportedOperationException("TODO : Kruskal.computeMST() n'est pas encore implantée.");
+
+        int vertexCount = graph.getVertexCount();
+
+        List<Edge> edges = new ArrayList<>(graph.getEdges());
+
+        Collections.sort(edges);
+
+        FastUnionFind unionFind = new FastUnionFind(vertexCount);
+
+        List<Edge> mst = new ArrayList<>();
+
+        for (Edge edge : edges) {
+
+            if (!unionFind.connected(edge.getSource(), edge.getDestination())) {
+
+                mst.add(edge);
+
+                unionFind.union(edge.getSource(), edge.getDestination());
+
+                if (mst.size() == vertexCount - 1) {
+                    break;
+                }
+            }
+        }
+
+
+        if (mst.size() != vertexCount - 1) {
+            throw new IllegalArgumentException("Le graphe n'est pas connexe.");
+        }
+
+
+        return mst;
     }
 }

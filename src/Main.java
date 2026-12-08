@@ -13,6 +13,7 @@ public class Main {
     public static void main(String[] args) {
         try {
             Benchmark.runExperiments();
+
         } catch (IllegalStateException e) {
             System.err.println();
             System.err.println("EXPÉRIENCE INTERROMPUE : " + e.getMessage());
@@ -22,5 +23,6 @@ public class Main {
         System.out.println();
         System.out.println("Résultats enregistrés dans : "
                 + Paths.get(Benchmark.OUTPUT_FILE).toAbsolutePath());
+
     }
 }
